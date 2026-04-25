@@ -80,10 +80,10 @@ posts.forEach((post) => {
   mainContainer.append(article)
 })
 
-const increaseLikes = (event, targetClass) => {
-    const post = event.target.closest('.post')
-    const postLikes = post.querySelector('.post__likes-num')
-    postLikes.textContent++
+const increaseLikes = (event) => {
+  const post = event.target.closest('.post')
+  const postLikes = post.querySelector('.post__likes-num')
+  postLikes.textContent++
 }
 
 mainContainer.addEventListener('dblclick', (e) => {

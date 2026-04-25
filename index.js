@@ -80,11 +80,15 @@ posts.forEach((post) => {
   mainContainer.append(article)
 })
 
-// Increase likes when clicking the like button or double clicking the post image
-mainContainer.addEventListener('click', (e) => {
-  if (e.target.matches('.post__icon-heart')) {
-    const post = e.target.closest('.post')
+const increaseLikes = (event, targetClass) => {
+    const post = event.target.closest('.post')
     const postLikes = post.querySelector('.post__likes-num')
     postLikes.textContent++
-  }
+}
+
+mainContainer.addEventListener('dblclick', (e) => {
+  if (e.target.matches('.post__image')) increaseLikes(e)
+})
+mainContainer.addEventListener('click', (e) => {
+  if (e.target.matches('.post__icon-heart')) increaseLikes(e)
 })

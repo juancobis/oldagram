@@ -75,6 +75,7 @@ ul {
 .post__icon:hover {
   opacity: 0.6;
   scale: 0.95;
+  cursor: pointer;
 }
 
 .post__likes {

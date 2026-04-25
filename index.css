@@ -52,9 +52,9 @@ ul {
   gap: 8px;
 }
 
-.post__username,
+.post__fullname,
 .post__likes,
-.post__comment-user {
+.post__username {
   font-weight: 700;
 }
 

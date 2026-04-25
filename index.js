@@ -30,52 +30,48 @@ const posts = [
 ]
 
 const mainContainer = document.querySelector('main > .container')
-
 posts.forEach((post) => {
   const article = document.createElement('article')
-
   article.innerHTML = `
         <div class="post__section post__user-info">
             <img
                 class="post__user-avatar"
                 src="${post.avatar}"
-                alt="Vincent van Gogh looking at something dressed with a smoking"
             />
             <div>
                 <p class="post__fullname">${post.name}</p>
                 <p>${post.location}</p>
             </div>
-            </div>
-            <img
+        </div>
+        <img
             class="post__image"
             src="${post.post}"
-            alt="A picture of van Gogh"
-            />
-            <div class="post__section post__other-info">
+        />
+        <div class="post__section post__other-info">
             <ul class="post__actions">
                 <li>
-                <img
-                    class="post__icon"
-                    src="images/icon-heart.png"
-                    alt="Like."
-                />
+                    <img
+                        class="post__icon post__icon-heart"
+                        src="images/icon-heart.png"
+                        alt="Like."
+                    />
                 </li>
                 <li>
-                <img
-                    class="post__icon"
-                    src="images/icon-comment.png"
-                    alt="Comment."
-                />
+                    <img
+                        class="post__icon"
+                        src="images/icon-comment.png"
+                        alt="Comment."
+                    />
                 </li>
                 <li>
-                <img
-                    class="post__icon"
-                    src="images/icon-dm.png"
-                    alt="Direct message."
-                />
+                    <img
+                        class="post__icon"
+                        src="images/icon-dm.png"
+                        alt="Direct message."
+                    />
                 </li>
             </ul>
-            <p class="post__likes">${post.likes} likes</p>
+            <p class="post__likes"><span class="post__likes-num">${post.likes}</span> likes</p>
             <p><span class="post__username">${post.username}</span> ${post.comment}</p>
         </div>
     `
@@ -85,3 +81,10 @@ posts.forEach((post) => {
 })
 
 // Increase likes when clicking the like button or double clicking the post image
+mainContainer.addEventListener('click', (e) => {
+  if (e.target.matches('.post__icon-heart')) {
+    const post = e.target.closest('.post')
+    const postLikes = post.querySelector('.post__likes-num')
+    postLikes.textContent++
+  }
+})

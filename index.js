@@ -88,7 +88,7 @@ const posts = (() => {
     })
   }
 
-  return {render}
+  return { render }
 })()
 
 posts.render()

@@ -36,6 +36,10 @@ ul {
   width: 128px;
 }
 
+.post {
+  padding-bottom: 20px;
+}
+
 .header__user-avatar,
 .post__user-avatar {
   width: 3rem;
